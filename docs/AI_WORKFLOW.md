@@ -24,7 +24,8 @@ These are real issues from this build and how they were found:
 4. **`setState` inside `useEffect`** (React 19 lint rule `react-hooks/set-state-in-effect`) when loading the cart and clock. *Fix:* external stores read with `useSyncExternalStore`, which also gives a correct server snapshot.
 5. **Layout bug:** quantity inputs stretched across the cart row, because the `Input` component always added `w-full`, which overrode the width passed in. *Found by* reviewing screenshots from the browser test.
 6. **Earnings counted cancelled orders.** The first version used `vendor_payout > 0` as a proxy for "not cancelled". That's wrong when the commission rate is 100%. *Fix:* check the sub-order's status explicitly.
-7. **Compliance:** the agent checked robots.txt and found that Blinkit and Instamart disallow search pages. The scrapers now refuse those URLs, and the docs recommend partner feeds for them.
+7. **CI failed with `ModuleNotFoundError: No module named 'app'`.** Tests passed locally only because they were run as `python -m pytest`, which adds the current directory to `sys.path`. GitHub Actions runs plain `pytest`, which does not. *Found by* the first CI run after pushing. *Reproduced* locally with plain `pytest`. *Fix:* `backend/pytest.ini` with `pythonpath = .`.
+8. **Compliance:** the agent checked robots.txt and found that Blinkit and Instamart disallow search pages. The scrapers now refuse those URLs, and the docs recommend partner feeds for them.
 
 ## Environment variables
 

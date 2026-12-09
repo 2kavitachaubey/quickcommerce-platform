@@ -9,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from . import models  # noqa: F401  (registers tables on Base.metadata)
 from .config import settings
 from .database import Base, engine
-from .routers import auth, compare
+from .routers import admin, auth, catalog, compare, orders, vendor
 
 logger = logging.getLogger("app")
 
@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="QuickCommerce Aggregator & Marketplace API",
-    version="0.1.0",
+    version="0.2.0",
     description="Price comparison across quick-commerce platforms + a multi-vendor marketplace.",
     lifespan=lifespan,
 )
@@ -53,6 +53,10 @@ async def unhandled_error_handler(request: Request, exc: Exception):
 
 app.include_router(auth.router)
 app.include_router(compare.router)
+app.include_router(catalog.router)
+app.include_router(orders.router)
+app.include_router(vendor.router)
+app.include_router(admin.router)
 
 
 @app.get("/api/health", tags=["Health"])

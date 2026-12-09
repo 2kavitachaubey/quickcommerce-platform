@@ -1,0 +1,18 @@
+{
+  "_note": "Trimmed, anonymised sample in the shape observed in DevTools. Prices are in paise.",
+  "layout": [
+    {"widgetName": "banner", "data": {"title": "Fresh deals", "image": "x.png"}},
+    {"widgetName": "PRODUCT_GRID", "data": {"resolver": {"data": {"items": [
+      {"productResponse": {
+        "id": "pv-1001", "discountedSellingPrice": 3200, "mrp": 3400, "outOfStock": false,
+        "availableQuantity": 12,
+        "product": {"name": "Amul Taaza Toned Milk", "brand": "Amul"},
+        "productVariant": {"formattedPacksize": "500 ml"}
+      }},
+      {"productResponse": {
+        "id": "pv-1002", "discountedSellingPrice": 2600, "mrp": 3000, "outOfStock": true,
+        "product": {"name": "Tata Salt", "brand": "Tata"}
+      }}
+    ]}}}}
+  ]
+}

@@ -2,6 +2,7 @@
 commissions and settlement. Every route requires the admin role."""
 import re
 from decimal import Decimal
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import func, select
@@ -184,3 +185,14 @@ def settle(vendor_id: int, db: Session = Depends(get_db)):
         raise HTTPException(404, "Vendor not found")
     count, amount = settle_vendor(db, vendor)
     return SettlementOut(vendor_id=vendor_id, settled_count=count, amount=float(amount or Decimal(0)))
+
+
+# ---------------------------------------------------------------- price comparison data
+@router.post("/refresh-prices")
+def refresh_prices(platform: Literal["blinkit", "zepto", "instamart"] | None = None):
+    """Run the scraper pipeline now (source from SCRAPER_SOURCE, default: mock).
+    Synchronous for the demo; in production the API would enqueue a job for the
+    worker process and return 202 immediately."""
+    from scrapers.jobs import refresh_all
+
+    return refresh_all([platform] if platform else None)

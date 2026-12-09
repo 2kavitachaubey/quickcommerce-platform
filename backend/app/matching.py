@@ -30,13 +30,13 @@ def parse_quantity(text: str) -> str | None:
     return f"{value:g}{base_unit}"
 
 
-def _words(text: str) -> list[str]:
+def name_words(text: str) -> list[str]:
     text = _QTY_RE.sub(" ", text.lower())
     return [w for w in re.findall(r"[a-z0-9]+", text) if w not in _NOISE]
 
 
 def make_match_key(brand: str | None, name: str, quantity: str | None = None) -> str:
-    brand_words = _words(brand or "")
-    core = [w for w in _words(name) if w not in brand_words]
+    brand_words = name_words(brand or "")
+    core = [w for w in name_words(name) if w not in brand_words]
     qty = parse_quantity(quantity or "") or parse_quantity(name) or "na"
     return f"{'-'.join(brand_words) or 'na'}|{'-'.join(sorted(core))}|{qty}"

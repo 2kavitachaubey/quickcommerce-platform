@@ -1,0 +1,12 @@
+{
+  "response": {"snippets": [
+    {"widget_type": "product_card", "data": {
+      "product_id": 556, "name": "Amul Taaza Toned Fresh Milk", "unit": "500 ml",
+      "price": 34, "mrp": 34, "inventory": 9, "image_url": "https://cdn.example/amul.png"}},
+    {"widget_type": "product_card", "data": {
+      "product_id": 557, "name": "Fortune Sunlite Refined Sunflower Oil", "unit": "1 l",
+      "price": "₹145", "mrp": "₹165", "inventory": 0}},
+    {"widget_type": "product_card", "data": {
+      "product_id": 556, "name": "Amul Taaza Toned Fresh Milk", "unit": "500 ml", "price": 34}}
+  ]}
+}

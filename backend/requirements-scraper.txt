@@ -1,0 +1,4 @@
+# Optional: only needed for live browser scraping (SCRAPER_SOURCE=live).
+# After installing:  playwright install chromium
+-r requirements.txt
+playwright>=1.45

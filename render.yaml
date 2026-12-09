@@ -1,0 +1,30 @@
+# Render blueprint: API + scraper worker + Postgres. Frontend goes on Vercel
+# (root directory: frontend, env NEXT_PUBLIC_API_URL=https://<api>.onrender.com).
+databases:
+  - name: quickcommerce-db
+    plan: free
+
+services:
+  - type: web
+    name: quickcommerce-api
+    runtime: docker
+    rootDir: backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: quickcommerce-db, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false   # set to the Vercel URL in the dashboard
+
+  - type: worker
+    name: quickcommerce-scraper
+    runtime: docker
+    rootDir: backend
+    dockerCommand: python -m scrapers.scheduler
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: quickcommerce-db, property: connectionString }
+      - key: SCRAPER_SOURCE
+        value: mock

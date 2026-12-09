@@ -1,3 +1,6 @@
+# Full local stack:  docker compose up --build
+#   API  http://localhost:8000/docs     DB  postgres on :5432
+# Then seed once:     docker compose exec api python -m app.seed
 services:
   db:
     image: postgres:16
@@ -13,6 +16,30 @@ services:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
       retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/quickcommerce
+      JWT_SECRET: ${JWT_SECRET:-change-me-local-only}
+      CORS_ORIGINS: http://localhost:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Scheduled price refresh, as its own process (never inside the web server).
+  scraper:
+    build: ./backend
+    command: python -m scrapers.scheduler
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/quickcommerce
+      SCRAPER_SOURCE: mock
+      SCRAPE_INTERVAL_MINUTES: "30"
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   pgdata:

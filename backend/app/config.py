@@ -13,6 +13,9 @@ class Settings:
     # SQLite works out of the box for local dev; use PostgreSQL in docker/production, e.g.
     # postgresql+psycopg2://postgres:postgres@localhost:5432/quickcommerce
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./dev.db")
+    # Render/Heroku/Neon hand out "postgres://..." which SQLAlchemy 2.0 rejects.
+    if DATABASE_URL.startswith("postgres://"):
+        DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL[len("postgres://"):]
 
     JWT_SECRET: str = os.getenv("JWT_SECRET", "dev-only-insecure-secret-change-me-in-env-file")
     JWT_ALGORITHM: str = "HS256"
